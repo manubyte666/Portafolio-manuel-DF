@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manuel Villarroel - Portfolio</title>
+
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M15 80 L35 20 L50 60 L65 20 L85 80' stroke='%23d0d2d6' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+
+  <style>
+    /* Importar fuente Inter desde Google Fonts */
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap');
+
+    /* Reset básico y tipografía */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: #0b0d14;
+      /* Fondo base ultra oscuro */
+
+      /* Fondo difuminado interactivo animado */
+      background-image: radial-gradient(ellipse 80% 50% at 35% 45%,
+          rgba(112, 0, 255, 0.22) 0%,
+          /* Púrpura Tech */
+          rgba(0, 102, 255, 0.18) 45%,
+          /* Azul Eléctrico */
+          transparent 80%);
+      background-size: 120% 120%;
+      background-attachment: fixed;
+      animation: pulseGlow 8s ease-in-out infinite alternate;
+
+      color: #c5c6ca;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 60px 20px;
+    }
+
+    /* Animación fluida para el fondo dinámico */
+    @keyframes pulseGlow {
+      0% {
+        background-position: 0% 50%;
+      }
+
+      100% {
+        background-position: 100% 50%;
+      }
+    }
+
+    /* Contenedor principal */
+    .container {
+      max-width: 780px;
+      width: 100%;
+    }
+
+    /* Encabezado alineado a la izquierda */
+    header {
+      margin-bottom: 36px;
+      text-align: left;
+    }
+
+    /* --- EFECTO BARRIDO TITANIO --- */
+    h1 {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 3.2rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      margin-bottom: 24px;
+      display: inline-block;
+
+      /* Definición del degradado de titanio */
+      background-image: linear-gradient(-45deg,
+          #2e3035 0%,
+          #555860 10%,
+          #a0a3a8 20%,
+          #b0b3b8 25%,
+          #a0a3a8 30%,
+          #555860 40%,
+          #2e3035 50%,
+          #2e3035 100%);
+
+      background-size: 300% 100%;
+      background-position: 100% 0%;
+
+      -webkit-background-clip: text;
+      background-clip: text;
+
+      -webkit-text-fill-color: transparent;
+      text-fill-color: transparent;
+
+      animation: sweep-titanium 4s linear infinite;
+    }
+
+    /* Keyframes para la animación del barrido */
+    @keyframes sweep-titanium {
+      0% {
+        background-position: 100% 0%;
+      }
+
+      20% {
+        background-position: 0% 0%;
+      }
+
+      30%,
+      100% {
+        background-position: 100% 0%;
+      }
+    }
+
+    .subtitle,
+    .location {
+      font-size: 1.1rem;
+      color: #b0b3b8;
+      line-height: 1.8;
+    }
+
+    .location {
+      margin-bottom: 10px;
+    }
+
+    /* Lista de Tarjetas */
+    .card-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* --- ANIMACIONES DE LOS BLOQUES (TARJETAS) AL PASAR EL RATÓN --- */
+    .card {
+      background-color: rgba(24, 25, 28, 0.85);
+      /* Fondo semitransparente para apreciar el resplandor */
+      backdrop-filter: blur(12px);
+      /* Blur de cristal en tarjetas */
+      border-radius: 18px;
+      padding: 32px 36px;
+
+      transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+
+      position: relative;
+      overflow: hidden;
+
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    /* Pseudo-elemento para el brillo interno que entra */
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(to right, transparent 0%, rgba(255, 255, 255, 0.03) 50%, transparent 100%);
+      transform: skewX(-25deg);
+      transition: all 0.7s ease;
+    }
+
+    /* Efectos al pasar el ratón (:hover) */
+    .card:hover {
+      transform: translateY(-8px) scale(1.015);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+      background-color: rgba(28, 30, 33, 0.95);
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+
+    /* Activar el brillo interno que cruza */
+    .card:hover::before {
+      left: 150%;
+    }
+
+    .card h2 {
+      font-size: 1.5rem;
+      color: #ffffff;
+      font-weight: 700;
+      margin-bottom: 18px;
+      transition: color 0.3s ease;
+    }
+
+    /* Aclarar el título al pasar el ratón */
+    .card:hover h2 {
+      color: #f0f0f0;
+    }
+
+    .card p {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: #a0a3a8;
+      transition: color 0.3s ease;
+    }
+
+    /* Aclarar el texto al pasar el ratón */
+    .card:hover p {
+      color: #b0b3b8;
+    }
+
+    /* --- BADGES Y ETIQUETAS DE TECNOLOGÍA --- */
+    .tech-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .tag {
+      background-color: rgba(255, 255, 255, 0.05);
+      color: #8ab4f8;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(138, 180, 248, 0.2);
+    }
+
+    /* --- PROYECTOS Y BOTONES --- */
+    .project-item {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .project-item h3 {
+      font-size: 1.1rem;
+      color: #e3e3e3;
+      margin-bottom: 6px;
+    }
+
+    .btn-outline {
+      display: inline-block;
+      color: #8ab4f8;
+      border: 1px solid #8ab4f8;
+      border-radius: 6px;
+      padding: 8px 16px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-top: 14px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      background-color: rgba(138, 180, 248, 0.15);
+      transform: translateY(-2px);
+    }
+
+    /* Sección de contacto */
+    .contact-list {
+      margin-top: 14px;
+      padding-left: 24px;
+      color: #a0a3a8;
+    }
+
+    .contact-list li {
+      line-height: 1.8;
+    }
+
+    .contact-list a {
+      color: #8ab4f8;
+      text-decoration: none;
+    }
+
+    .contact-list a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <header>
+      <h1>Manuel Villarroel.</h1>
+      <p class="subtitle">Analista Programador, Desarrollo FrontEnd & Data Analyst.</p>
+      <p class="location">Santiago, Chile.</p>
+    </header>
+
+    <main class="card-list">
+      <section class="card">
+        <h2>Análisis de Datos</h2>
+        <p>
+          Diseño dashboards interactivos en Looker Studio que transforman métricas complejas en reportes visuales,
+          claros y en tiempo real.
+          Certificado con experiencia convirtiendo fuentes de datos desconectadas en paneles estratégicos que impulsan
+          el crecimiento.
+        </p>
+        <div class="tech-tags">
+          <span class="tag">Looker Studio</span>
+          <span class="tag">Google Sheets</span>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Desarrollador Web</h2>
+        <p>
+          Con habilidades para desarrollar soluciones limpias y eficientes con HTML, CSS3 y lógica basada en Python, con
+          una ventaja competitiva clave: un nivel de inglés avanzado.
+        </p>
+        <div class="tech-tags">
+          <span class="tag">HTML5</span>
+          <span class="tag">CSS3</span>
+          <span class="tag">Python</span>
+          <span class="tag">Ingles C1</span>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Automatización de procesos</h2>
+        <p>
+          Diseño e implemento automatizaciones a medida utilizando n8n para conectar tus herramientas y optimizar tu
+          flujo de trabajo.
+        </p>
+        <div class="tech-tags">
+          <span class="tag">N8N</span>
+          <span class="tag">APIs & Webhooks</span>
+          <span class="tag">Linux / Bash</span>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Repositorio</h2>
+        <div class="project-item">
+          <h3>Repositorio de trabajos varios</h3>
+          <p>Colección de proyectos de desarrollo web, scripts en Python y configuraciones de infraestructura/servidores
+            desarrollados durante mi formación.</p>
+          <a href="https://github.com/manubyte666" target="_blank" class="btn-outline">Ver Proyecto en GitHub &rarr;</a>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Contacto y Redes</h2>
+        <p>Puedes contactarme o ver mi perfil profesional aquí:</p>
+        <ul class="contact-list">
+          <li><a href="mailto:manuelvillarroelN@outlook.com">Correo</a></li>
+          <li><a href="https://www.linkedin.com/in/manuel-villarroel-norambuena-979b46342" target="_blank">LinkedIn</a>
+          </li>
+          <li><a href="https://github.com/manubyte666" target="_blank">GitHub</a></li>
+        </ul>
+        <br>
+        <a href="CV_Manuel_Villarroel.pdf" download="CV_Manuel_Villarroel.pdf" class="btn-outline">📄 Descargar
+          Curriculum (PDF)</a>
+      </section>
+    </main>
+  </div>
+
+</body>
+
+</html>
