@@ -22,17 +22,18 @@
     }
 
     body {
-      background-color: #0b0d14;
-      /* Fondo base ultra oscuro */
+      background-color: #0b0d14; /* Fondo base ultra oscuro */
 
-      /* Fondo difuminado interactivo animado */
-      background-image: radial-gradient(ellipse 80% 50% at 35% 45%,
+      /* Fondo difuminado interactivo animado + PATRÓN DE PUNTILLISMO SUTIL */
+      background-image: 
+        radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+        radial-gradient(ellipse 80% 50% at 35% 45%,
           rgba(112, 0, 255, 0.22) 0%,
-          /* Púrpura Tech */
           rgba(0, 102, 255, 0.18) 45%,
-          /* Azul Eléctrico */
           transparent 80%);
-      background-size: 120% 120%;
+      
+      /* Tamaño del puntillismo (24px por 24px) */
+      background-size: 24px 24px, 120% 120%;
       background-attachment: fixed;
       animation: pulseGlow 8s ease-in-out infinite alternate;
 
@@ -46,18 +47,30 @@
     /* Animación fluida para el fondo dinámico */
     @keyframes pulseGlow {
       0% {
-        background-position: 0% 50%;
+        background-position: 0px 0px, 0% 50%;
       }
-
       100% {
-        background-position: 100% 50%;
+        background-position: 0px 0px, 100% 50%;
       }
     }
 
-    /* Contenedor principal */
+    /* Contenedor principal con ANIMACIÓN DE BARRIDO HACIA ARRIBA */
     .container {
       max-width: 780px;
       width: 100%;
+      animation: fadeInUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Keyframe para el barrido al abrir la página */
+    @keyframes fadeInUp {
+      0% {
+        opacity: 0;
+        transform: translateY(25px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     /* Encabezado alineado a la izquierda */
@@ -66,7 +79,7 @@
       text-align: left;
     }
 
-    /* --- EFECTO BARRIDO TITANIO --- */
+    /* EFECTO BARRIDO TITANIO */
     h1 {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       font-size: 3.2rem;
@@ -75,7 +88,6 @@
       margin-bottom: 24px;
       display: inline-block;
 
-      /* Definición del degradado de titanio */
       background-image: linear-gradient(-45deg,
           #2e3035 0%,
           #555860 10%,
@@ -98,16 +110,13 @@
       animation: sweep-titanium 4s linear infinite;
     }
 
-    /* Keyframes para la animación del barrido */
     @keyframes sweep-titanium {
       0% {
         background-position: 100% 0%;
       }
-
       20% {
         background-position: 0% 0%;
       }
-
       30%,
       100% {
         background-position: 100% 0%;
@@ -132,12 +141,10 @@
       gap: 20px;
     }
 
-    /* --- ANIMACIONES DE LOS BLOQUES (TARJETAS) AL PASAR EL RATÓN --- */
+    /* ANIMACIONES DE LAS TARJETAS */
     .card {
       background-color: rgba(24, 25, 28, 0.85);
-      /* Fondo semitransparente para apreciar el resplandor */
       backdrop-filter: blur(12px);
-      /* Blur de cristal en tarjetas */
       border-radius: 18px;
       padding: 32px 36px;
 
@@ -149,7 +156,6 @@
       border: 1px solid rgba(255, 255, 255, 0.05);
     }
 
-    /* Pseudo-elemento para el brillo interno que entra */
     .card::before {
       content: '';
       position: absolute;
@@ -162,7 +168,6 @@
       transition: all 0.7s ease;
     }
 
-    /* Efectos al pasar el ratón (:hover) */
     .card:hover {
       transform: translateY(-8px) scale(1.015);
       box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
@@ -170,7 +175,6 @@
       border-color: rgba(255, 255, 255, 0.12);
     }
 
-    /* Activar el brillo interno que cruza */
     .card:hover::before {
       left: 150%;
     }
@@ -183,7 +187,6 @@
       transition: color 0.3s ease;
     }
 
-    /* Aclarar el título al pasar el ratón */
     .card:hover h2 {
       color: #f0f0f0;
     }
@@ -195,12 +198,11 @@
       transition: color 0.3s ease;
     }
 
-    /* Aclarar el texto al pasar el ratón */
     .card:hover p {
       color: #b0b3b8;
     }
 
-    /* --- BADGES Y ETIQUETAS DE TECNOLOGÍA --- */
+    /* BADGES Y ETIQUETAS DE TECNOLOGÍA */
     .tech-tags {
       display: flex;
       flex-wrap: wrap;
@@ -218,7 +220,7 @@
       border: 1px solid rgba(138, 180, 248, 0.2);
     }
 
-    /* --- PROYECTOS Y BOTONES --- */
+    /* PROYECTOS Y BOTONES */
     .project-item {
       margin-top: 16px;
       padding-top: 12px;
@@ -268,6 +270,13 @@
     .contact-list a:hover {
       text-decoration: underline;
     }
+
+    .cv-notice {
+      font-size: 0.9rem;
+      color: #7b7e85;
+      margin-top: 12px;
+      font-style: italic;
+    }
   </style>
 </head>
 
@@ -305,7 +314,7 @@
           <span class="tag">HTML5</span>
           <span class="tag">CSS3</span>
           <span class="tag">Python</span>
-          <span class="tag">Ingles C1</span>
+          <span class="tag">Inglés C1</span>
         </div>
       </section>
 
@@ -316,7 +325,7 @@
           flujo de trabajo.
         </p>
         <div class="tech-tags">
-          <span class="tag">N8N</span>
+          <span class="tag">n8n</span>
           <span class="tag">APIs & Webhooks</span>
           <span class="tag">Linux / Bash</span>
         </div>
@@ -337,15 +346,13 @@
         <p>Puedes contactarme o ver mi perfil profesional aquí:</p>
         <ul class="contact-list">
           <li><a href="mailto:manuelvillarroelN@outlook.com">Correo</a></li>
-          <li><a href="https://www.linkedin.com/in/manuel-villarroel-norambuena-979b46342" target="_blank">LinkedIn</a>
-          </li>
+          <li><a href="https://www.linkedin.com/in/manuel-villarroel-norambuena-979b46342" target="_blank">LinkedIn</a></li>
           <li><a href="https://github.com/manubyte666" target="_blank">GitHub</a></li>
         </ul>
-        <br>
+        <p class="cv-notice">📄 CV completo disponible a solicitud.</p>
       </section>
     </main>
   </div>
 
 </body>
-
 </html>
