@@ -10,10 +10,8 @@
     href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M15 80 L35 20 L50 60 L65 20 L85 80' stroke='%23d0d2d6' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
 
   <style>
-    /* Importar fuente Inter desde Google Fonts */
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap');
 
-    /* Reset básico y tipografía */
     * {
       box-sizing: border-box;
       margin: 0;
@@ -22,20 +20,20 @@
     }
 
     body {
-      background-color: #0b0d14; /* Fondo base ultra oscuro */
+      background-color: #0b0d14;
 
-      /* Fondo difuminado interactivo animado + PATRÓN DE PUNTILLISMO SUTIL */
+      /* PATRÓN DE PUNTILLISMO BIEN DEFINIDO + FONDO NEBULA */
       background-image: 
-        radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+        radial-gradient(rgba(255, 255, 255, 0.15) 1.2px, transparent 1.2px),
         radial-gradient(ellipse 80% 50% at 35% 45%,
           rgba(112, 0, 255, 0.22) 0%,
           rgba(0, 102, 255, 0.18) 45%,
           transparent 80%);
       
-      /* Tamaño del puntillismo (24px por 24px) */
-      background-size: 24px 24px, 120% 120%;
+      /* Distribución del puntillismo en cuadrícula fina de 20px */
+      background-size: 20px 20px, 120% 120%;
       background-attachment: fixed;
-      animation: pulseGlow 8s ease-in-out infinite alternate;
+      animation: pulseGlow 10s ease-in-out infinite alternate;
 
       color: #c5c6ca;
       min-height: 100vh;
@@ -44,7 +42,6 @@
       padding: 60px 20px;
     }
 
-    /* Animación fluida para el fondo dinámico */
     @keyframes pulseGlow {
       0% {
         background-position: 0px 0px, 0% 50%;
@@ -54,18 +51,18 @@
       }
     }
 
-    /* Contenedor principal con ANIMACIÓN DE BARRIDO HACIA ARRIBA */
+    /* ANIMACIÓN DE ENTRADA MÁS LENTA Y LIGERA */
     .container {
       max-width: 780px;
       width: 100%;
-      animation: fadeInUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      opacity: 0;
+      animation: fadeInUpSmooth 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
-    /* Keyframe para el barrido al abrir la página */
-    @keyframes fadeInUp {
+    @keyframes fadeInUpSmooth {
       0% {
         opacity: 0;
-        transform: translateY(25px);
+        transform: translateY(12px); /* Desplazamiento muy sutil */
       }
       100% {
         opacity: 1;
@@ -73,13 +70,11 @@
       }
     }
 
-    /* Encabezado alineado a la izquierda */
     header {
       margin-bottom: 36px;
       text-align: left;
     }
 
-    /* EFECTO BARRIDO TITANIO */
     h1 {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       font-size: 3.2rem;
@@ -107,7 +102,7 @@
       -webkit-text-fill-color: transparent;
       text-fill-color: transparent;
 
-      animation: sweep-titanium 4s linear infinite;
+      animation: sweep-titanium 5s linear infinite;
     }
 
     @keyframes sweep-titanium {
@@ -134,14 +129,12 @@
       margin-bottom: 10px;
     }
 
-    /* Lista de Tarjetas */
     .card-list {
       display: flex;
       flex-direction: column;
       gap: 20px;
     }
 
-    /* ANIMACIONES DE LAS TARJETAS */
     .card {
       background-color: rgba(24, 25, 28, 0.85);
       backdrop-filter: blur(12px);
@@ -202,7 +195,6 @@
       color: #b0b3b8;
     }
 
-    /* BADGES Y ETIQUETAS DE TECNOLOGÍA */
     .tech-tags {
       display: flex;
       flex-wrap: wrap;
@@ -220,7 +212,6 @@
       border: 1px solid rgba(138, 180, 248, 0.2);
     }
 
-    /* PROYECTOS Y BOTONES */
     .project-item {
       margin-top: 16px;
       padding-top: 12px;
@@ -251,7 +242,6 @@
       transform: translateY(-2px);
     }
 
-    /* Sección de contacto */
     .contact-list {
       margin-top: 14px;
       padding-left: 24px;
